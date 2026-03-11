@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Nallagatta Lokesh | Backend Developer</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:#0a0a0a;
+color:white;
+overflow-x:hidden;
+}
+
+/* navigation */
+
+nav{
+position:fixed;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:20px 60px;
+background:rgba(0,0,0,.5);
+backdrop-filter:blur(10px);
+z-index:100;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+}
+
+/* hero */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:80px;
+background:linear-gradient(90deg,#00f5ff,#9d4edd);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+margin-top:10px;
+font-size:22px;
+opacity:.8;
+}
+
+.hero button{
+margin-top:20px;
+padding:12px 28px;
+border:none;
+border-radius:40px;
+background:linear-gradient(90deg,#00f5ff,#9d4edd);
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* sections */
+
+section{
+padding:90px 10%;
+}
+
+/* skill bars */
+
+.skill{
+margin:20px 0;
+}
+
+.bar{
+background:#222;
+height:12px;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+background:linear-gradient(90deg,#00f5ff,#9d4edd);
+animation:grow 2s forwards;
+}
+
+@keyframes grow{
+from{width:0}
+}
+
+/* project cards */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:#161616;
+padding:25px;
+border-radius:20px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 40px rgba(0,0,0,.6);
+}
+
+/* chatbot */
+
+#chatBtn{
+position:fixed;
+bottom:25px;
+right:25px;
+width:60px;
+height:60px;
+border-radius:50%;
+background:#00f5ff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+cursor:pointer;
+}
+
+#chatBox{
+display:none;
+position:fixed;
+bottom:100px;
+right:25px;
+width:270px;
+background:white;
+color:black;
+border-radius:12px;
+padding:10px;
+}
+
+#messages{
+height:150px;
+overflow-y:auto;
+border:1px solid #ddd;
+padding:5px;
+margin-bottom:5px;
+font-size:12px;
+}
+
+/* particle background */
+
+#particles{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+
+<div><b>Lokesh</b></div>
+
+<div>
+
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Nallagatta Lokesh</h1>
+
+<p>Backend Developer | Java • Spring Boot • REST APIs</p>
+
+<button onclick="scrollToProjects()">View Projects</button>
+
+<a href="Lokesh_Nallagatta_B.Tech_Resume.pdf" download>
+<button>Download Resume</button>
+</a>
+
+</section>
+
+<section id="skills">
+
+<h2>Skills</h2>
+
+<div class="skill">
+Java
+<div class="bar">
+<div class="progress" style="width:90%"></div>
+</div>
+</div>
+
+<div class="skill">
+Spring Boot
+<div class="bar">
+<div class="progress" style="width:85%"></div>
+</div>
+</div>
+
+<div class="skill">
+REST APIs
+<div class="bar">
+<div class="progress" style="width:80%"></div>
+</div>
+</div>
+
+<div class="skill">
+MySQL
+<div class="bar">
+<div class="progress" style="width:75%"></div>
+</div>
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<div class="projects">
+
+<div class="card">
+
+<h3>Student Management System</h3>
+
+<p>Java + Spring Boot backend system for managing students.</p>
+
+</div>
+
+<div class="card">
+
+<h3>REST API Backend</h3>
+
+<p>Secure backend API with authentication.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Developer Portfolio</h3>
+
+<p>Modern animated personal portfolio website.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p>Email: yourmail@gmail.com</p>
+
+<p>LinkedIn: linkedin.com/in/lokesh</p>
+
+</section>
+
+<div id="chatBtn" onclick="toggleChat()">💬</div>
+
+<div id="chatBox">
+
+<div id="messages"></div>
+
+<input id="input" placeholder="Ask about Lokesh">
+
+<button onclick="send()">Send</button>
+
+</div>
+
+<script>
+
+/* chatbot */
+
+function toggleChat(){
+
+let box=document.getElementById("chatBox");
+
+box.style.display=box.style.display==="block"?"none":"block";
+
+}
+
+function send(){
+
+let input=document.getElementById("input");
+
+let msg=input.value;
+
+let messages=document.getElementById("messages");
+
+messages.innerHTML+="<div><b>You:</b> "+msg+"</div>";
+
+messages.innerHTML+="<div><b>AI:</b> Lokesh is a backend developer skilled in Java, Spring Boot and REST APIs.</div>";
+
+input.value="";
+
+}
+
+/* particles background */
+
+let canvas=document.getElementById("particles");
+
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<100;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+
+})
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00f5ff";
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+
+p.y+=0.4;
+
+if(p.y>canvas.height)p.y=0;
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+function scrollToProjects(){
+
+document.getElementById("projects").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
